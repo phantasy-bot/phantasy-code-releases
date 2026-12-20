@@ -3,7 +3,12 @@
 Public downloads and update feed for **Phantasy Code**, the Phantasy desktop app for running coding agents and companions.
 
 - **Download:** [latest release](https://github.com/phantasy-bot/phantasy-code-releases/releases/latest)
-- **macOS (Apple Silicon):** `.dmg`. Builds are not notarized yet: the first time, Control-click **Phantasy** in Applications and choose **Open**, or allow it in **System Settings → Privacy & Security → Open Anyway**.
+- **macOS (Apple Silicon):** `.dmg`. Builds are not signed with an Apple Developer ID or notarized yet, so macOS blocks the first launch ("Apple could not verify…"). Control-click → **Open** no longer works on macOS 15 Sequoia and later. Use one of these instead:
+  - Try to open **Phantasy** once, then go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+  - Or run this in Terminal after dragging the app to Applications:
+    ```sh
+    /usr/bin/xattr -dr com.apple.quarantine /Applications/Phantasy.app
+    ```
 - **Windows:** `.exe` installer. Windows may show "Windows protected your PC" because the installer is not code-signed yet: choose **More info → Run anyway**.
 - **Linux:** `.AppImage` (`chmod +x` then run) or `.deb`.
 
